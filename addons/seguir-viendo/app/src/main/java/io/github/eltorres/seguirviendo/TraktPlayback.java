@@ -35,8 +35,8 @@ final class TraktPlayback {
             long duration = runtime(episode);
             int season = episode.optInt("season");
             int number = episode.optInt("number");
-            OpenTarget target = StremioLink.target(targetPackage,
-                    StremioLink.episode(TraktJson.id(show, "imdb"), season, number));
+            OpenTarget target = OpenLinks.episode(targetPackage, TraktJson.id(show, "imdb"),
+                    TraktJson.id(show, "tmdb"), season, number);
             return new ViewingItem(SOURCE_ID, "episode:" + TraktJson.id(episode, "trakt"),
                     "show:" + TraktJson.id(show, "trakt"), ViewingKind.CONTINUE, show.optString("title"),
                     TraktJson.text(episode, "title"), season, number, Math.round(duration * progress / 100),
@@ -47,7 +47,8 @@ final class TraktPlayback {
             if (movie == null) return null;
             long duration = runtime(movie);
             String key = "movie:" + TraktJson.id(movie, "trakt");
-            OpenTarget target = StremioLink.target(targetPackage, StremioLink.movie(TraktJson.id(movie, "imdb")));
+            OpenTarget target = OpenLinks.movie(targetPackage, TraktJson.id(movie, "imdb"),
+                    TraktJson.id(movie, "tmdb"));
             return new ViewingItem(SOURCE_ID, key, key, ViewingKind.CONTINUE, movie.optString("title"), null,
                     null, null, Math.round(duration * progress / 100), duration, engaged,
                     Posters.ref(Posters.MOVIE, TraktJson.id(movie, "tmdb")), target);

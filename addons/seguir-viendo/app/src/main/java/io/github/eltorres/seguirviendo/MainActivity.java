@@ -410,7 +410,7 @@ public final class MainActivity extends Activity {
             ApplicationInfo info = getPackageManager().getApplicationInfo(pkg, 0);
             return getPackageManager().getApplicationLabel(info).toString();
         } catch (PackageManager.NameNotFoundException e) {
-            return pkg;
+            return Trampoline.fallbackLabel(pkg);
         }
     }
 

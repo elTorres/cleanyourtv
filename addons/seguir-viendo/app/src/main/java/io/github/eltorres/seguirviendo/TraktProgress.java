@@ -56,7 +56,7 @@ final class TraktProgress {
         if (next == null) return null;
         int season = next.optInt("season");
         int number = next.optInt("number");
-        OpenTarget target = StremioLink.target(targetPackage, StremioLink.episode(show.imdbId, season, number));
+        OpenTarget target = OpenLinks.episode(targetPackage, show.imdbId, show.tmdbId, season, number);
         return new ViewingItem(TraktPlayback.SOURCE_ID, "episode:" + TraktJson.id(next, "trakt"), show.showKey(),
                 ViewingKind.NEXT, show.title, TraktJson.text(next, "title"), season, number, 0,
                 next.optInt("runtime", 0) * 60_000L, show.lastWatchedMs, Posters.ref(Posters.TV, show.tmdbId),

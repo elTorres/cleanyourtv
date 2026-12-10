@@ -1,25 +1,28 @@
 # Seguir viendo
 
-What you left half-watched, on Home. Seguir viendo reads your [Trakt](https://trakt.tv) account, where Stremio on
-this TV and Kodi on any other device scrobble what you watch, and your Movistar Plus account, whose app keeps its own
+What you left half-watched, on Home. Seguir viendo reads your [Trakt](https://trakt.tv) account, where Nuvio or
+Stremio on this TV and Kodi on any other device scrobble what you watch, and your Movistar Plus account, whose app keeps its own
 history. It publishes each paused episode or film as a row in Android TV's Continue watching (Watch Next) table. Any
 home screen that reads that table shows them; in this fork the launcher's `continue_watching` row does (`FORK.md`).
-OK on a Trakt row opens Stremio, on a Movistar Plus row the official Movistar Plus app.
+OK on a Trakt row opens Nuvio or Stremio, whichever you choose, and on a Movistar Plus row the official Movistar Plus
+app.
 
 ![Seguir viendo on a TV](screenshot.jpg)
 
 - **Your own rows only.** It writes rows under its own package and replaces them on each sync, so a show you finish
   on another device leaves the row at the next sync. Other apps' rows are never touched.
-- **Opens the app, not itself.** Each row opens a small trampoline in this app, which starts Stremio (or shows that
-  Stremio is not installed). The launcher only follows a row's link when it points at the app that published it, so
-  the trampoline is what lets a row from here open Stremio.
+- **Opens the app, not itself.** Each row opens a small trampoline in this app, which starts Nuvio or Stremio (or
+  shows that the app is not installed). The launcher only follows a row's link when it points at the app that
+  published it, so the trampoline is what lets a row from here open another app. It opens whichever edition of
+  NuvioTV is installed, from GitHub (`com.nuvio.tv`) or Google Play (`com.nuvio.app`).
 - **Next episodes too.** For each show you watched in the last 60 days and have nothing paused in, the next unwatched
   episode gets an "up next" row.
 - **Artwork from TMDB, served locally.** Trakt has no images, so with a TMDB key the app fetches each show's or film's
   wide backdrop once, keeps it in its cache and hands the launcher a `content://` address: the launcher, which has no
   network access, reads the picture from this app. Without a key the launcher shows this app's banner.
-- **Straight to the episode.** In Stremio a row opens that episode's or film's page, by its IMDb id; when Trakt has no
-  IMDb id, or the app is set to Kodi, it opens the app.
+- **Straight to the show or the episode.** In Nuvio a row opens the series' or film's page, by its IMDb id or, without
+  one, its TMDB id, and you choose the episode there: Nuvio's own progress may not match Trakt's. In Stremio a row
+  opens that episode's or film's page, by its IMDb id. Without the ids it needs, the row opens the app.
 - **Movistar Plus first, three at most.** The last three things you left unfinished in Movistar Plus come before the
   Trakt rows, with Movistar's own artwork, and open their page in the official app.
 - **Hide what you won't finish.** Hold OK on a card in the launcher's row and this app shows a menu next to the card,
@@ -53,7 +56,8 @@ OK on a Trakt row opens Stremio, on a Movistar Plus row the official Movistar Pl
 3. Build and install (below), open **Seguir viendo**, choose **Connect Trakt** and enter the code it shows at
    <https://trakt.tv/activate> from your phone. No password is typed on the TV.
 4. Choose **Sync now**. Without the keys the app says so and the Trakt part stays off.
-5. **Open in** switches the app the rows open between Stremio and Kodi, whichever is installed. **Disconnect** signs
+5. **Open in** switches the app the rows open between Nuvio, the default, and Stremio, whichever is installed. A
+   choice of Kodi saved by an older version becomes Nuvio. **Disconnect** signs
    out: it deletes the Trakt tokens, this app's rows and the stored artwork, and stops the hourly sync.
 
 ## Movistar Plus
@@ -151,3 +155,9 @@ their progress, OK on a card opening that episode in Stremio, a newly paused epi
 and Disconnect emptying the row and stopping the sync. Movistar Plus 26.06.103: connected with email and password
 on a device already registered on the account, the last three unfinished episodes first in the row with Movistar's
 artwork, OK opening their page in the official app, and the hourly sync after `APP_AUTO_START` was allowed.
+
+The same TV with NuvioTV from GitHub (`com.nuvio.tv`) and Stremio on the same Trakt account: an update kept the
+Stremio choice in **Open in**, which then switched between Nuvio and Stremio; with Nuvio, OK on a paused episode, on
+next episodes and on a paused film opened that series' or film's page, also with Nuvio already open in the
+background; with Stremio, OK on the same paused episode opened that episode; a Movistar Plus row still opened the
+official app.

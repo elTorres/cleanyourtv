@@ -10,9 +10,10 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <queries>
+        <package android:name="com.nuvio.tv" />
+        <package android:name="com.nuvio.app" />
         <package android:name="com.stremio.one" />
         <package android:name="com.movistarplus.androidtv" />
-        <package android:name="org.xbmc.kodi" />
     </queries>
 
     <application

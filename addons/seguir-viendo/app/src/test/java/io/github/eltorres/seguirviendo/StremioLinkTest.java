@@ -14,12 +14,4 @@ public class StremioLinkTest {
         assertNull(StremioLink.episode(null, 1, 1));
         assertNull(StremioLink.movie("tt0111161/../x"));
     }
-
-    @Test
-    public void linksOnlyForStremio() {
-        String link = StremioLink.movie("tt0111161");
-        assertEquals(link, StremioLink.target(Trampoline.STREMIO, link).deepLink());
-        assertNull(StremioLink.target(Trampoline.KODI, link).deepLink());
-        assertEquals(Trampoline.KODI, StremioLink.target(Trampoline.KODI, link).targetPackage());
-    }
 }

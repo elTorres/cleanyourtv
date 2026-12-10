@@ -15,7 +15,7 @@ public class TraktProgressParserTest {
                 Fixtures.NOW);
         assertEquals(2, shows.size());
         TraktProgress.WatchedShow severance = shows.get(1);
-        ViewingItem next = TraktProgress.next(severance, Fixtures.read("trakt-progress-next.json"), Trampoline.STREMIO);
+        ViewingItem next = TraktProgress.next(severance, Fixtures.read("trakt-progress-next.json"), Trampoline.NUVIO);
         assertEquals(ViewingKind.NEXT, next.kind());
         assertEquals("Severance", next.title());
         assertEquals("Woe's Hollow", next.episodeTitle());
@@ -24,8 +24,8 @@ public class TraktProgressParserTest {
         assertEquals("show:800002", next.showKey());
         assertEquals(severance.lastWatchedMs, next.lastEngagedMs());
         assertEquals("tmdb:tv:95396", next.posterKey());
-        assertEquals("stremio:///detail/series/tt11280740/tt11280740:2:4", next.target().deepLink());
-        assertNull(TraktProgress.next(severance, Fixtures.read("trakt-progress-done.json"), Trampoline.STREMIO));
+        assertEquals("nuvio://series/tt11280740", next.target().deepLink());
+        assertNull(TraktProgress.next(severance, Fixtures.read("trakt-progress-done.json"), Trampoline.NUVIO));
     }
 
     @Test

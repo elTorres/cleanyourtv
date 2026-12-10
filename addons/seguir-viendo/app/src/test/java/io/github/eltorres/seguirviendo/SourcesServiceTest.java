@@ -49,8 +49,8 @@ public class SourcesServiceTest {
     public void targetChoiceIsKeptPerSource() {
         MemoryTargets targets = new MemoryTargets();
         SourcesService sources = new SourcesService(Map.of(), new MemoryWatchNextStore(), targets);
-        sources.setTargetPackage("trakt", Trampoline.KODI);
-        assertEquals(Trampoline.KODI, targets.targetPackage("trakt"));
-        assertEquals(Trampoline.STREMIO, targets.targetPackage("movistar"));
+        sources.setTargetPackage("trakt", Trampoline.STREMIO);
+        assertEquals(Trampoline.STREMIO, targets.targetPackage("trakt"));
+        assertEquals(Trampoline.NUVIO, targets.targetPackage("movistar"));
     }
 }

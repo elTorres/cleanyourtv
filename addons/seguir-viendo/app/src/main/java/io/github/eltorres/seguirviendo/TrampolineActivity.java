@@ -14,12 +14,16 @@ public final class TrampolineActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        String target = Trampoline.targetOrDefault(getIntent().getStringExtra(WatchNextMapper.EXTRA_TARGET));
-        String link = getIntent().getStringExtra(WatchNextMapper.EXTRA_LINK);
         PackageManager pm = getPackageManager();
+        String target = Trampoline.installedEdition(
+                Trampoline.targetOrDefault(getIntent().getStringExtra(WatchNextMapper.EXTRA_TARGET)),
+                pkg -> launchIntent(pm, pkg) != null);
+        String link = getIntent().getStringExtra(WatchNextMapper.EXTRA_LINK);
         Intent linkIntent = link == null ? null : new Intent(Intent.ACTION_VIEW, Uri.parse(link)).setPackage(target);
-        Intent appIntent = pm.getLeanbackLaunchIntentForPackage(target);
-        if (appIntent == null) appIntent = pm.getLaunchIntentForPackage(target);
+        if (linkIntent != null && Trampoline.opensLinkInFreshTask(target)) {
+            linkIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        }
+        Intent appIntent = launchIntent(pm, target);
         boolean linkResolves = linkIntent != null && linkIntent.resolveActivity(pm) != null;
         switch (Trampoline.choose(linkResolves, appIntent != null)) {
             case OPEN_LINK:
@@ -32,6 +36,11 @@ public final class TrampolineActivity extends Activity {
                 break;
         }
         showMissing(target);
+    }
+
+    private static Intent launchIntent(PackageManager pm, String pkg) {
+        Intent intent = pm.getLeanbackLaunchIntentForPackage(pkg);
+        return intent != null ? intent : pm.getLaunchIntentForPackage(pkg);
     }
 
     private boolean open(Intent intent) {
@@ -55,7 +64,7 @@ public final class TrampolineActivity extends Activity {
             ApplicationInfo info = getPackageManager().getApplicationInfo(target, 0);
             return getPackageManager().getApplicationLabel(info).toString();
         } catch (PackageManager.NameNotFoundException e) {
-            return Trampoline.STREMIO.equals(target) ? "Stremio" : target;
+            return Trampoline.fallbackLabel(target);
         }
     }
 }

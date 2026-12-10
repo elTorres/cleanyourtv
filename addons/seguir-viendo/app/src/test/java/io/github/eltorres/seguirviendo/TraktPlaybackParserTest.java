@@ -11,7 +11,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 
 public class TraktPlaybackParserTest {
-    private static final String STREMIO = Trampoline.STREMIO;
+    private static final String NUVIO = Trampoline.NUVIO;
 
     private static String fixture() throws Exception {
         return new String(Files.readAllBytes(Paths.get("src/test/resources/trakt-playback.json")),
@@ -20,7 +20,7 @@ public class TraktPlaybackParserTest {
 
     @Test
     public void pausedEpisodeBecomesContinueItem() throws Exception {
-        List<ViewingItem> items = TraktPlayback.parse(fixture(), STREMIO);
+        List<ViewingItem> items = TraktPlayback.parse(fixture(), NUVIO);
         ViewingItem episode = items.get(0);
         assertEquals(ViewingKind.CONTINUE, episode.kind());
         assertEquals("The Bear", episode.title());
@@ -33,20 +33,29 @@ public class TraktPlaybackParserTest {
         assertEquals("show:800001", episode.showKey());
         assertEquals(1_800_000_000_000L, episode.lastEngagedMs());
         assertEquals("tmdb:tv:136315", episode.posterKey());
+        assertEquals(NUVIO, episode.target().targetPackage());
+        assertEquals("nuvio://series/tt14452776", episode.target().deepLink());
+    }
+
+    @Test
+    public void pausedEpisodeOpensInStremio() throws Exception {
+        ViewingItem episode = TraktPlayback.parse(fixture(), Trampoline.STREMIO).get(0);
+        assertEquals(Trampoline.STREMIO, episode.target().targetPackage());
         assertEquals("stremio:///detail/series/tt14452776/tt14452776:2:6", episode.target().deepLink());
     }
 
     @Test
     public void movieWithoutRuntimeKeepsItsProgress() throws Exception {
-        ViewingItem movie = TraktPlayback.parse(fixture(), STREMIO).get(1);
+        ViewingItem movie = TraktPlayback.parse(fixture(), NUVIO).get(1);
         assertNull(movie.season());
         assertEquals("Dune", movie.title());
         assertEquals(TraktPlayback.UNKNOWN_RUNTIME_MS / 4, movie.positionMs());
         assertEquals("tmdb:movie:438631", movie.posterKey());
+        assertEquals("nuvio://movie/tt1160419", movie.target().deepLink());
     }
 
     @Test
     public void unknownEntriesAreSkipped() throws Exception {
-        assertEquals(2, TraktPlayback.parse(fixture(), STREMIO).size());
+        assertEquals(2, TraktPlayback.parse(fixture(), NUVIO).size());
     }
 }

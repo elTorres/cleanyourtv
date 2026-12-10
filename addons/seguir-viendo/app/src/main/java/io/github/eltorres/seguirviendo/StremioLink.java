@@ -13,10 +13,6 @@ final class StremioLink {
         return isImdb(imdbId) ? "stremio:///detail/movie/" + imdbId : null;
     }
 
-    static OpenTarget target(String targetPackage, String link) {
-        return new OpenTarget(targetPackage, Trampoline.STREMIO.equals(targetPackage) ? link : null);
-    }
-
     private static boolean isImdb(String id) {
         return id != null && id.matches("tt\\d+");
     }
