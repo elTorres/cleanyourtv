@@ -57,6 +57,7 @@ SHIPPED = {
     "yandex.tv.permission.ACCESS_TV_SOURCE",
     # Hisense's Launch Management lists only apps that request it (#3304); BootListing does nothing at boot.
     "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.READ_TV_LISTINGS",
 }
 
 # The shapes a network connection is opened with, in plain Java and in the libraries that wrap it. A

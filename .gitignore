@@ -22,8 +22,6 @@ bench-results/
 .github/copilot-instructions.md
 .ai/
 .agents/
-openspec/config.yaml
-openspec/schemas/
 
 # Generated install bundles and JVM crash reports stay out of contributions.
 *.apk
